@@ -1,6 +1,6 @@
 # Cass8 Edit
 
-<badge color="warning">Untested beta</badge>
+**Status: Untested beta**
 
 **Cass8 Edit** is a personal, experimental optimization-focused fork of [LARP](https://github.com/gamingwithhomie/larp). This build includes a small frame-pacing option and a low-memory configuration guide aimed at testing on lower-spec hardware.
 
