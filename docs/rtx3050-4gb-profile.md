@@ -38,9 +38,10 @@ and does not cause sustained VRAM pressure, stutter or visual artifacts.
 This guide does not assume that Cyberpunk's frame-generation mod is
 compatible with LARP; do not copy that mod's DLLs into LARP.
 
-Set RTSS to **30 FPS** for the actual limit. Keeping LARP's own cap at 32
-avoids having two limiters target the exact same frame rate, which can
-sometimes make frame pacing less consistent.
+Choose **32** under F10 → Frame-rate cap (the beta adds 32 as a selectable
+runtime option), then set RTSS to **30 FPS** for the actual limit. Keeping
+LARP's own cap at 32 avoids having two limiters target the exact same frame
+rate, which can sometimes make frame pacing less consistent.
 
 These are starting settings, not a promise of a particular FPS. If image
 quality is too soft, try 1664x936 or DLSS Balanced only after confirming the
@@ -87,12 +88,15 @@ a time so you can tell what helped.
   guessing. The shader-heap setting is a separate driver workaround, not a
   VRAM budget control. Use the value recommended for your actual LARP
   release and follow its NVIDIA setup guide.
-- This profile changes configuration guidance only. It does not alter game
-  hooks, shaders, allocator safety rules or executable compatibility.
+- The 32 FPS menu choice changes the title's existing frame-rate target and
+  game-clock step. It is intended as a pacing/thermal control, not a claim of
+  higher peak FPS. No in-game measurements are available yet.
 
 ## Files changed in this branch
 
-- `docs/rtx3050-4gb-profile.md`: this hardware-specific profile.
-- `README.md`: adds a prominent link and summary of the profile.
+- `crates/larp-game/src/settings.rs`: adds a selectable 32 FPS cap and a
+  regression test for the menu option.
+- `docs/rtx3050-4gb-profile.md`: documents the new frame-rate choice and
+  hardware-specific starting profile.
 
 No game files, proprietary assets or binaries are included.
