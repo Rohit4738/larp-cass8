@@ -269,7 +269,7 @@ pub const SETTINGS: &[Setting] = &[
         // target interval and the game timer's least step from it at
         // every apply.
         target: field(0x660, Kind::U32),
-        choices: &[c("30", 30.0), c("40", 40.0), c("60", 60.0)],
+        choices: &[c("30", 30.0), c("32", 32.0), c("40", 40.0), c("60", 60.0)],
         when: When::Now,
         env: Some("LARP_FRAME_RATE"),
     },
@@ -605,3 +605,15 @@ pub const SETTINGS: &[Setting] = &[
     untested("timecycle_quality", "Time-of-day quality", "Quality of the time-of-day effects.", 0x61c, Kind::I32, QUALITY, When::Now),
     untested("manual_mip_bias", "Texture level bias", "Texture level bias added by hand (below 0 sharper, above 0 blurrier).", 0x620, Kind::F32, &[c("-2", -2.0), c("-1", -1.0), c("-0.5", -0.5), c("0", 0.0), c("0.5", 0.5), c("1", 1.0)], When::Now),
 ];
+
+
+#[cfg(test)]
+mod frame_rate_tests {
+    use super::SETTINGS;
+
+    #[test]
+    fn frame_rate_menu_offers_32_fps_cap() {
+        let setting = SETTINGS.iter().find(|setting| setting.key == "frame_rate").expect("frame-rate setting");
+        assert!(setting.choices.iter().any(|choice| choice.text == "32" && choice.value == 32.0));
+    }
+}
