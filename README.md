@@ -20,7 +20,7 @@ developer or publisher.
 
 ---
 
-## Documentation Hub
+## RTX 3050 4 GB / 16 GB RAM Profile\n\nThis branch adds a conservative low-memory configuration guide for an RTX 3050 4 GB laptop. It prioritises streamed-texture pressure, lower render targets and disabling optional frame generation. **4 GB is below LARP's documented 6 GB minimum tier**, so these settings are a best-effort starting point, not a compatibility or FPS guarantee. See [the complete profile](docs/rtx3050-4gb-profile.md).\n\n## Documentation Hub
 
 | Guide | What It Covers |
 |---|---|
