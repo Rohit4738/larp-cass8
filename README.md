@@ -1,26 +1,42 @@
-# larp (Community Enhanced Fork)
+# Cass8 Edit
 
-[![CI](https://github.com/gamingwithhomie/larp/actions/workflows/ci.yml/badge.svg)](https://github.com/gamingwithhomie/larp/actions/workflows/ci.yml)
-[![Latest Release](https://img.shields.io/github/v/release/gamingwithhomie/larp?label=latest%20stable)](https://github.com/gamingwithhomie/larp/releases/latest)
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
+<badge color="warning">Untested beta</badge>
 
-A modified version of [VIctory](https://github.com/Marvisak/VIctory), a
-compatibility layer that runs an Xbox Series title natively on Windows from
-files the user supplies.
+**Cass8 Edit** is a personal, experimental optimization-focused fork of [LARP](https://github.com/gamingwithhomie/larp). This build includes a small frame-pacing option and a low-memory configuration guide aimed at testing on lower-spec hardware.
 
-**This repository contains no game files, code or assets.** You need your own
-copy of the game. It is not affiliated with or endorsed by the game's
-developer or publisher.
+> **Important:** This build has not been tested in-game on the target laptop. Performance, stability, compatibility, temperatures, and memory usage are not verified. Treat it as experimental.
 
-> **Questions, Saves & Setup Help:** Use **[GitHub Discussions (Q&A)](https://github.com/gamingwithhomie/larp/discussions)** or join **[Fluxer](https://fluxer.gg/AIsq2bg7)** (keep **GitHub Issues** for bug reports with `zip-logs`).
->
-> **Want to Help Review or Contribute?** Read **[CONTRIBUTING.md](CONTRIBUTING.md)** and check the **[Maintainer & Triage Call (#909)](https://github.com/gamingwithhomie/larp/discussions/909)**.
->
-> **Radicle P2P Mirror (backup if GitHub is unavailable):** **`rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn`** — browse on **[app.radicle.xyz](https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn)** or clone directly via `rad clone rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn` / `git clone https://iris.radicle.xyz/z2nvNqdyYH5xcH1zYiBKDdUS7C2cn.git`.
+## Changes in Cass8 Edit
+
+### Added in this fork
+- **Selectable 32 FPS cap:** Added **32 FPS** to the existing in-game frame-rate cap options. Find it in the **F10 menu → Frame-rate cap**. It is intended as a frame-pacing/thermal-control option; it does not increase peak performance.
+- **RTX 3050 4 GB profile guide:** Added a conservative setup guide for a laptop with **4 GB VRAM and 16 GB system RAM**, including lower render targets and streamed-memory guidance. [Read the profile guide](docs/rtx3050-4gb-profile.md).
+- **Regression test:** Added a test to check that the 32 FPS option remains available in the frame-rate menu.
+
+### Target test system
+- **CPU:** AMD Ryzen 7 5800H
+- **GPU:** NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM, 45 W)
+- **RAM:** 16 GB DDR4
+- **Display:** 1920 × 1080
+
+The 4 GB VRAM configuration is below LARP's documented 6 GB minimum tier. The profile is a best-effort starting point, not a compatibility or FPS guarantee. The guide recommends trying a lower resolution and conservative streaming settings; it does **not** claim a hard VRAM cap or guaranteed memory reduction.
+
+### Suggested frame cap setup
+1. Open the in-game **F10** menu.
+2. Set **Frame-rate cap** to **32 FPS**.
+3. If you prefer a 30 FPS output cap, set **30 FPS in RTSS** separately.
+
+The in-game 32 FPS option is included in the code, but this setup has not yet been validated in a real gameplay session.
 
 ---
 
-## RTX 3050 4 GB / 16 GB RAM Profile\n\nThis branch adds a conservative low-memory configuration guide for an RTX 3050 4 GB laptop. It prioritises streamed-texture pressure, lower render targets and disabling optional frame generation. **4 GB is below LARP's documented 6 GB minimum tier**, so these settings are a best-effort starting point, not a compatibility or FPS guarantee. See [the complete profile](docs/rtx3050-4gb-profile.md).\n\n## Documentation Hub
+## Original LARP Documentation
+
+The sections below preserve the original LARP fork README material for setup, troubleshooting, upstream features, building, credits, and licensing. References and release links in those sections may point to the original upstream project.
+
+---
+
+## Documentation Hub
 
 | Guide | What It Covers |
 |---|---|
