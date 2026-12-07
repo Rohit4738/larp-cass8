@@ -28,7 +28,11 @@ In the in-game **F10** settings menu, start with:
 | Upscaler mode | Performance | Reduces internal render resolution |
 | Texture detail | 2 levels down | Reduces streamed texture residency |
 | Frame generation | Off | Avoids extra buffers and latency/VRAM overhead |
-| Frame rate cap | 30 | A realistic initial stability target |
+| Frame rate cap | 32 | Leaves room for RTSS to enforce the final 30 FPS cap |
+
+Set RTSS to **30 FPS** for the actual limit. Keeping LARP's own cap at 32
+avoids having two limiters target the exact same frame rate, which can
+sometimes make frame pacing less consistent.
 
 These are starting settings, not a promise of a particular FPS. If image
 quality is too soft, try 1664x936 or DLSS Balanced only after confirming the
